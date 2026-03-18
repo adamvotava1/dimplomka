@@ -1,0 +1,2 @@
+https://arxiv.org/pdf/2506.05176 - Qwen3 embedding
+https://arxiv.org/pdf/2502.13595 - MMTEB
