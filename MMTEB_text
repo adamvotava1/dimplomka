@@ -1,0 +1,15 @@
+Hodnocení embedding modelů: MMTEB (Massive Multilingual Text Embedding Benchmark)
+
+Pro objektivní posouzení kvality a univerzálnosti textových reprezentací (embeddingů) se v oblasti zpracování přirozeného jazyka stal standardem evaluační rámec MTEB (Massive Text Embedding Benchmark). Na tento standard přímo navazuje jeho rozsáhlé vícejazyčné rozšíření MMTEB (Massive Multilingual Text Embedding Benchmark), které představuje nejkomplexnější současný nástroj pro hodnocení embedding modelů napříč mnoha jazyky a doménami.
+
+MMTEB pokrývá více než 500 ručně kontrolovaných úloh napříč více než 250 jazyky a hodnotí schopnosti modelů v 10 základních kategoriích, mezi které patří například klasifikace, shlukování (clustering), sémantická podobnost textů (STS) nebo dolování paralelních textů (bitext mining).
+
+Význam pro sémantické vyhledávání (Information Retrieval)
+Z pohledu nasazení v prostředí e-commerce je nejkritičtější kategorií hodnocenou v rámci MMTEB vyhledávání (Retrieval), případně přerazování výsledků (Reranking). Úloha vyhledávání v MMTEB testuje schopnost modelu najít pro zadaný textový dotaz nejrelevantnější dokumenty z rozsáhlé kolekce (korpusu). Při nasazení v e-shopu odpovídá tento proces hledání nejvhodnějších produktů či kategorií na základě zákaznického dotazu.
+
+MMTEB hodnotí vyhledávání tak, že jak dotazy, tak samotné dokumenty jsou transformovány embedding modelem do vektorového prostoru a následně jsou seřazeny na základě metriky kosinové podobnosti. Kvalita vrácených výsledků je posléze měřena standardními metrikami pro informační vyhledávání, primárně pomocí nDCG@10 (Normalized Discounted Cumulative Gain). Pro zajištění výpočetní efektivity u takto masivního benchmarku využívá MMTEB sofistikované metody vzorkování a zachovává v testovacích sadách tzv. složité negativní příklady (hard negatives). Schopnost modelu správně seřadit výsledky i v přítomnosti těchto složitých negativních příkladů je zásadní pro e-shopy, kde uživatelé často zadávají specifické dotazy a model musí rozeznat jemné nuance mezi velmi podobnými produkty.
+
+Zastoupení českého jazyka
+Hlavním přínosem MMTEB pro tuto práci je jeho detailní zaměření na nízko- až středně zdrojové jazyky (low- to mid-resource languages), kam spadá i čeština. Většina dřívějších benchmarků se orientovala převážně na angličtinu, což ztěžovalo spolehlivý výběr základního (foundation) modelu pro česká nasazení. MMTEB však zavádí vyhrazené hodnocení pro evropské jazyky a přímo pro češtinu zahrnuje dedikované datasety (např. pro klasifikaci sentimentu, rozpoznávání sémantického vyplývání či vícejazyčné vyhledávání na Wikipedii).
+
+Díky standardizovanému hodnocení na datech MMTEB lze spolehlivě identifikovat architekturálně vyspělé a vícejazyčně zdatné modely. Tyto modely pak tvoří ideální výchozí bod (vektorovou reprezentaci) pro následné případné dotrénování (fine-tuning) na doménově specifických datech českého e-shopu a jejich začlenění do produkční vyhledávací infrastruktury.
